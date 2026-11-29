@@ -424,3 +424,18 @@ curl -X 'POST' 'http://127.0.0.1:8080/recommendations' \
   ]
 }
 ```
+
+## Тестирование
+
+Проект покрыт модульными тестами с использованием `pytest`.
+
+### Запуск тестов
+
+```shell
+pytest tests
+```
+
+![](docs/recommend_system/tests.png)
+
+Результаты и подробные логи каждого шага также сохраняются в файл 
+[test_service.log](tests/test_service.log).
