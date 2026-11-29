@@ -65,7 +65,6 @@ class RecommendationsFilesSettings(BaseModel):
         return self._files
 
 
-
 class S3Settings(BaseModel):
     """Схема для параметров подключения к S3"""
     endpoint: str = Field(

@@ -2,10 +2,10 @@ from pathlib import Path
 from typing import Any
 
 import polars as pl
+from loguru import logger
 
 from app.schemas.config import Settings
 from app.services.s3_client import S3Client
-from loguru import logger
 
 
 class DataLoader:

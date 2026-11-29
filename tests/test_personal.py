@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from app.schemas.recommendation import RecommendationRequest
 import pytest
-from app.usecases.recommendation import RecommendationUsecase
 from loguru import logger
+
+from app.schemas.recommendation import RecommendationRequest
+from app.usecases.recommendation import RecommendationUsecase
 
 
 def test_offline_without_history(usecase: RecommendationUsecase):
@@ -132,5 +133,5 @@ def test_offline_ranking_prefers_higher_offline_score(
     )
 
     # 200 (als=0.9, rank1) должен быть выше 201 (als=0.5, rank2)
-    logger.debug(f"Проверка порядка офлайн-ранжирования")
+    logger.debug("Проверка порядка офлайн-ранжирования")
     assert ids.index(200) < ids.index(201)

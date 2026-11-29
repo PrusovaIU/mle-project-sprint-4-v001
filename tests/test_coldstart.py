@@ -1,12 +1,10 @@
 from __future__ import annotations
 
-from app.schemas.recommendation import (
-    HistoryItem,
-    RecommendationRequest,
-)
-from app.usecases.recommendation import RecommendationUsecase
 import pytest
 from loguru import logger
+
+from app.schemas.recommendation import HistoryItem, RecommendationRequest
+from app.usecases.recommendation import RecommendationUsecase
 
 
 def test_returns_popular_only(usecase: RecommendationUsecase):

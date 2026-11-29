@@ -2,9 +2,9 @@ from pathlib import Path
 
 import boto3
 from boto3.s3.transfer import TransferConfig
+from loguru import logger
 
 from app.schemas.config.s3 import S3Settings
-from loguru import logger
 
 
 class S3Client:

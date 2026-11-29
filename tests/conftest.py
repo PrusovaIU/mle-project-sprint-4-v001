@@ -1,14 +1,13 @@
 from __future__ import annotations
 
-import functools
+import sys
 
-import pytest
 import polars as pl
+import pytest
+from loguru import logger
 
 from app.schemas.config.s3 import RecommendationsFilesSettings
 from app.usecases.recommendation import RecommendationUsecase
-from loguru import logger
-import sys
 
 
 def pytest_configure(config):

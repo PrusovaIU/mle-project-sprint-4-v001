@@ -1,7 +1,6 @@
 from pathlib import Path
 
 from pydantic import BaseModel, Field, field_validator
-from pathlib import Path
 
 
 class ArtifactsSettings(BaseModel):

@@ -1,14 +1,14 @@
-from loguru import logger
 from collections import defaultdict
-
-from app.schemas.recommendation import SourceName
-from app.utils.data_loader import DataLoader
-from app.schemas.config.s3 import RecommendationsFilesSettings
-from app.utils.similar import build_similar_score_map
-from app.schemas import recommendation as recs_schemas
 from typing import Callable
 
 import polars as pl
+from loguru import logger
+
+from app.schemas import recommendation as recs_schemas
+from app.schemas.config.s3 import RecommendationsFilesSettings
+from app.schemas.recommendation import SourceName
+from app.utils.data_loader import DataLoader
+from app.utils.similar import build_similar_score_map
 
 
 class RecommendationUsecase:

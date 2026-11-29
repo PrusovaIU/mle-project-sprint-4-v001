@@ -1,6 +1,8 @@
-from fastapi import Request, Depends
-from app.usecases.recommendation import RecommendationUsecase
 from typing import Annotated
+
+from fastapi import Depends, Request
+
+from app.usecases.recommendation import RecommendationUsecase
 
 
 def get_recommendation_usecase(request: Request) -> RecommendationUsecase:

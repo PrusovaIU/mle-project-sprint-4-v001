@@ -1,7 +1,8 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field
-from .s3 import S3Settings
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
 from .artifacts import ArtifactsSettings
+from .s3 import S3Settings
 
 
 class Settings(BaseSettings):

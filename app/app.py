@@ -1,13 +1,12 @@
-from loguru import logger
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from loguru import logger
 
 from app.api.router import router
-from app.utils.data_loader import DataLoader
-from app.usecases.recommendation import RecommendationUsecase
 from app.core.config import settings
-
+from app.usecases.recommendation import RecommendationUsecase
+from app.utils.data_loader import DataLoader
 
 
 @asynccontextmanager
@@ -32,7 +31,8 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title="Recommendation Service",
     version="1.0.0",
-    description="Онлайн-выдача рекомендаций: смешивание ALS, i2i и популярности",
+    description="Онлайн-выдача рекомендаций: смешивание ALS, "
+                "i2i и популярности",
     lifespan=lifespan,
 )
 

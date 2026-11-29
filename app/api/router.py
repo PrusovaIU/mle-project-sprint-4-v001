@@ -1,11 +1,9 @@
 from fastapi import APIRouter
 
-from app.schemas.recommendation import (
-    RecommendationRequest,
-    RecommendationResponse,
-)
-from .deps.usecases import RecommendUsecaseDep
+from app.schemas.recommendation import (RecommendationRequest,
+                                        RecommendationResponse)
 
+from .deps.usecases import RecommendUsecaseDep
 
 router = APIRouter(prefix="/recommendations", tags=["Рекомендации"])
 

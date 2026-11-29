@@ -2,7 +2,6 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-
 SourceName = Literal["als", "i2i", "popular", "offline_ranked"]
 
 
