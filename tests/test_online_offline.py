@@ -18,7 +18,8 @@ def test_personal_plus_history_merges_channels(usecase):
     response = usecase.recommend(request)
     by_id = {r.track_id: r for r in response}
     logger.debug(
-        f"Получен ответ: количество={len(response)} идентификаторы={by_id}")
+        f"Получен ответ: количество={len(response)} идентификаторы={by_id}"
+    )
 
     # проверка личных треков:
     ex_personal_tracks = {300, 301, 310, 311}
@@ -133,26 +134,54 @@ def test_history_tracks_excluded(usecase):
     request = RecommendationRequest(user_id=2, history=history, limit=10)
     response = usecase.recommend(request)
     ids = {r.track_id for r in response}
+    logger.debug(
+        f"Проверка исключения треков из истории: ids={ids}"
+    )
     assert 500 not in ids and 501 not in ids
 
 
 def test_alpha_controls_channel_weight(usecase):
     history = [HistoryItem(track_id=500)]
 
-    online = usecase.recommend(
-        RecommendationRequest(user_id=2, history=history, alpha=0.0, limit=10)
+    request_online = RecommendationRequest(
+        user_id=2,
+        history=history,
+        alpha=0.0,
+        limit=10
     )
-    offline = usecase.recommend(
-        RecommendationRequest(user_id=2, history=history, alpha=1.0, limit=10)
+    logger.debug(f"Запрос online (alpha=0.0): запрос={request_online}")
+    online = usecase.recommend(request_online)
+    request_offline = RecommendationRequest(
+        user_id=2,
+        history=history,
+        alpha=1.0,
+        limit=10
     )
+    logger.debug(f"Запрос offline (alpha=1.0): запрос={request_offline}")
+    offline = usecase.recommend(request_offline)
 
     online_ids = [r.track_id for r in online]
+    logger.debug(f"Online-выдача: идентификаторы={online_ids}")
     offline_ids = [r.track_id for r in offline]
+    logger.debug(f"Offline-выдача: идентификаторы={offline_ids}")
 
     # при alpha=0 i2i-трек должен быть выше офлайн-трека
-    assert online_ids.index(600) < online_ids.index(300)
+    online_pos = 300
+    offline_pos = 600
+
+    logger.debug(
+        f"Проверка порядка (alpha=0.0): "
+        f"позиция {online_ids.index(offline_pos)} "
+        f"позиция {online_ids.index(online_pos)}"
+    )
+    assert online_ids.index(offline_pos) < online_ids.index(online_pos)
     # при alpha=1 — наоборот
-    assert offline_ids.index(300) < offline_ids.index(600)
+    logger.debug(
+        f"Проверка порядка (alpha=1.0): "
+        f"позиция {offline_ids.index(online_pos)} "
+        f"позиция {offline_ids.index(offline_pos)}"
+    )
+    assert offline_ids.index(online_pos) < offline_ids.index(offline_pos)
 
 
 def test_limit_respected(usecase):
@@ -162,4 +191,12 @@ def test_limit_respected(usecase):
         limit=2,
     )
     response = usecase.recommend(request)
+    ids = [r.track_id for r in response]
+    logger.debug(
+        f"Получен ответ: количество={len(response)} идентификаторы={ids}"
+    )
+    logger.debug(
+        f"Проверка ограничения limit: limit={request.limit} фактическое "
+        f"количество={len(response)}"
+    )
     assert len(response) <= 2
