@@ -1,0 +1,137 @@
+2026-11-29 17:45:57.998 +03:00 | INFO     | tests.conftest:pytest_configure:30 - === pytest session started ===
+2026-11-29 17:45:58.028 +03:00 | INFO     | tests.conftest:log_test_boundaries:60 - >>> START test_coldstart.py::test_returns_popular_only
+2026-11-29 17:45:58.029 +03:00 | INFO     | app.usecases.recommendation:initialize:56 - Loading artifacts into RecommendationService...
+2026-11-29 17:45:58.034 +03:00 | INFO     | app.usecases.recommendation:initialize:60 - RecommendationService ready:
+	users_als=2,
+	users_ranked=2,
+	popular=4,
+	similar_tracks=2
+2026-11-29 17:45:58.036 +03:00 | DEBUG    | tests.test_coldstart:test_returns_popular_only:24 - Получен ответ: количество=4 идентификаторы=[100, 101, 102, 103]
+2026-11-29 17:45:58.036 +03:00 | DEBUG    | tests.test_coldstart:test_returns_popular_only:30 - Сравнение идентификаторов: ожидаемые={100, 101, 102, 103} фактические={100, 101, 102, 103}
+2026-11-29 17:45:58.036 +03:00 | DEBUG    | tests.test_coldstart:test_returns_popular_only:38 - Проверка порядка сортировки: оценки=[0.05, 0.025, 0.0125, 0.00625]
+2026-11-29 17:45:58.036 +03:00 | DEBUG    | tests.test_coldstart:test_returns_popular_only:43 - Проверка трека: track_id=100 источники=['popular'] popularity_score=1.0
+2026-11-29 17:45:58.036 +03:00 | DEBUG    | tests.test_coldstart:test_returns_popular_only:43 - Проверка трека: track_id=101 источники=['popular'] popularity_score=0.5
+2026-11-29 17:45:58.036 +03:00 | DEBUG    | tests.test_coldstart:test_returns_popular_only:43 - Проверка трека: track_id=102 источники=['popular'] popularity_score=0.25
+2026-11-29 17:45:58.036 +03:00 | DEBUG    | tests.test_coldstart:test_returns_popular_only:43 - Проверка трека: track_id=103 источники=['popular'] popularity_score=0.125
+2026-11-29 17:45:58.037 +03:00 | SUCCESS  | tests.conftest:pytest_runtest_makereport:47 - PASSED  | test_coldstart.py::test_returns_popular_only | 0.001s
+
+2026-11-29 17:45:58.039 +03:00 | INFO     | tests.conftest:log_test_boundaries:60 - >>> START test_coldstart.py::test_with_history_uses_i2i_but_no_offline
+2026-11-29 17:45:58.040 +03:00 | INFO     | app.usecases.recommendation:initialize:56 - Loading artifacts into RecommendationService...
+2026-11-29 17:45:58.043 +03:00 | INFO     | app.usecases.recommendation:initialize:60 - RecommendationService ready:
+	users_als=2,
+	users_ranked=2,
+	popular=4,
+	similar_tracks=2
+2026-11-29 17:45:58.044 +03:00 | DEBUG    | tests.test_coldstart:test_with_history_uses_i2i_but_no_offline:69 - Получен ответ: количество=2 идентификаторы={600: RecommendedTrack(track_id=600, final_score=0.4, als_score=0.0, i2i_score=1.0, popularity_score=0.0, sources=['i2i']), 601: RecommendedTrack(track_id=601, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[])}
+2026-11-29 17:45:58.044 +03:00 | DEBUG    | tests.test_coldstart:test_with_history_uses_i2i_but_no_offline:76 - Проверка наличия треков: ожидаемые={600, 601} фактические={600: RecommendedTrack(track_id=600, final_score=0.4, als_score=0.0, i2i_score=1.0, popularity_score=0.0, sources=['i2i']), 601: RecommendedTrack(track_id=601, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[])}
+2026-11-29 17:45:58.044 +03:00 | DEBUG    | tests.test_coldstart:test_with_history_uses_i2i_but_no_offline:82 - Проверка трека 600 (максимум i2i): i2i_score=1.0 источники=['i2i']
+2026-11-29 17:45:58.044 +03:00 | DEBUG    | tests.test_coldstart:test_with_history_uses_i2i_but_no_offline:90 - Проверка трека 601 (минимум i2i): i2i_score=0.0 источники=[]
+2026-11-29 17:45:58.044 +03:00 | DEBUG    | tests.test_coldstart:test_with_history_uses_i2i_but_no_offline:99 - Проверка отсутствия офлайн-каналов: track_id=600 als_score=0.0 источники=['i2i']
+2026-11-29 17:45:58.044 +03:00 | DEBUG    | tests.test_coldstart:test_with_history_uses_i2i_but_no_offline:99 - Проверка отсутствия офлайн-каналов: track_id=601 als_score=0.0 источники=[]
+2026-11-29 17:45:58.044 +03:00 | SUCCESS  | tests.conftest:pytest_runtest_makereport:47 - PASSED  | test_coldstart.py::test_with_history_uses_i2i_but_no_offline | 0.001s
+
+2026-11-29 17:45:58.047 +03:00 | INFO     | tests.conftest:log_test_boundaries:60 - >>> START test_online_offline.py::test_personal_plus_history_merges_channels
+2026-11-29 17:45:58.048 +03:00 | INFO     | app.usecases.recommendation:initialize:56 - Loading artifacts into RecommendationService...
+2026-11-29 17:45:58.050 +03:00 | INFO     | app.usecases.recommendation:initialize:60 - RecommendationService ready:
+	users_als=2,
+	users_ranked=2,
+	popular=4,
+	similar_tracks=2
+2026-11-29 17:45:58.051 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:29 - Получен ответ: количество=7 идентификаторы={600: RecommendedTrack(track_id=600, final_score=0.4, als_score=0.0, i2i_score=1.0, popularity_score=0.0, sources=['i2i']), 300: RecommendedTrack(track_id=300, final_score=0.3, als_score=1.0, i2i_score=0.0, popularity_score=0.0, sources=['als']), 310: RecommendedTrack(track_id=310, final_score=0.3, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=['offline_ranked']), 601: RecommendedTrack(track_id=601, final_score=0.2, als_score=0.0, i2i_score=0.5, popularity_score=0.0, sources=['i2i']), 301: RecommendedTrack(track_id=301, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[]), 311: RecommendedTrack(track_id=311, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[]), 602: RecommendedTrack(track_id=602, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[])}
+2026-11-29 17:45:58.051 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:35 - Проверка наличия личных треков: ожидаемые={300, 301, 310, 311} фактические={600: RecommendedTrack(track_id=600, final_score=0.4, als_score=0.0, i2i_score=1.0, popularity_score=0.0, sources=['i2i']), 300: RecommendedTrack(track_id=300, final_score=0.3, als_score=1.0, i2i_score=0.0, popularity_score=0.0, sources=['als']), 310: RecommendedTrack(track_id=310, final_score=0.3, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=['offline_ranked']), 601: RecommendedTrack(track_id=601, final_score=0.2, als_score=0.0, i2i_score=0.5, popularity_score=0.0, sources=['i2i']), 301: RecommendedTrack(track_id=301, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[]), 311: RecommendedTrack(track_id=311, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[]), 602: RecommendedTrack(track_id=602, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[])}
+2026-11-29 17:45:58.051 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:43 - Проверка наличия i2i-треков: ожидаемые={600, 601, 602} фактические={600: RecommendedTrack(track_id=600, final_score=0.4, als_score=0.0, i2i_score=1.0, popularity_score=0.0, sources=['i2i']), 300: RecommendedTrack(track_id=300, final_score=0.3, als_score=1.0, i2i_score=0.0, popularity_score=0.0, sources=['als']), 310: RecommendedTrack(track_id=310, final_score=0.3, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=['offline_ranked']), 601: RecommendedTrack(track_id=601, final_score=0.2, als_score=0.0, i2i_score=0.5, popularity_score=0.0, sources=['i2i']), 301: RecommendedTrack(track_id=301, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[]), 311: RecommendedTrack(track_id=311, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[]), 602: RecommendedTrack(track_id=602, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[])}
+2026-11-29 17:45:58.051 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:51 - Проверка трека 300 (als-максимум): als_score=1.0 источники=['als']
+2026-11-29 17:45:58.051 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:61 - Проверка трека 301 (als-минимум): als_score=0.0 источники=[]
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:71 - Проверка трека 310 (offline_ranked есть): источники=['offline_ranked']
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:79 - Проверка трека 311 (offline_ranked нет): источники=[]
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:87 - Проверка трека 600 (i2i-максимум): i2i_score=1.0 источники=['i2i']
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:97 - Проверка трека 601 (i2i-middle): i2i_score=0.5 источники=['i2i']
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:107 - Проверка трека 602 (i2i-минимум): i2i_score=0.0 источники=[]
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:117 - Проверка инварианта каналов: track_id=600 источники=['i2i'] als_score=0.0 i2i_score=1.0 popularity_score=0.0
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:117 - Проверка инварианта каналов: track_id=300 источники=['als'] als_score=1.0 i2i_score=0.0 popularity_score=0.0
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:117 - Проверка инварианта каналов: track_id=310 источники=['offline_ranked'] als_score=0.0 i2i_score=0.0 popularity_score=0.0
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:117 - Проверка инварианта каналов: track_id=601 источники=['i2i'] als_score=0.0 i2i_score=0.5 popularity_score=0.0
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:117 - Проверка инварианта каналов: track_id=301 источники=[] als_score=0.0 i2i_score=0.0 popularity_score=0.0
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:117 - Проверка инварианта каналов: track_id=311 источники=[] als_score=0.0 i2i_score=0.0 popularity_score=0.0
+2026-11-29 17:45:58.052 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:117 - Проверка инварианта каналов: track_id=602 источники=[] als_score=0.0 i2i_score=0.0 popularity_score=0.0
+2026-11-29 17:45:58.053 +03:00 | DEBUG    | tests.test_online_offline:test_personal_plus_history_merges_channels:128 - Проверка неотрицательности скоров: final_score=[0.4, 0.3, 0.3, 0.2, 0.0, 0.0, 0.0] als_score=[0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0] i2i_score=[1.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0] popularity_score=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+2026-11-29 17:45:58.053 +03:00 | SUCCESS  | tests.conftest:pytest_runtest_makereport:47 - PASSED  | test_online_offline.py::test_personal_plus_history_merges_channels | 0.002s
+
+2026-11-29 17:45:58.056 +03:00 | INFO     | tests.conftest:log_test_boundaries:60 - >>> START test_online_offline.py::test_history_tracks_excluded
+2026-11-29 17:45:58.057 +03:00 | INFO     | app.usecases.recommendation:initialize:56 - Loading artifacts into RecommendationService...
+2026-11-29 17:45:58.059 +03:00 | INFO     | app.usecases.recommendation:initialize:60 - RecommendationService ready:
+	users_als=2,
+	users_ranked=2,
+	popular=4,
+	similar_tracks=2
+2026-11-29 17:45:58.060 +03:00 | DEBUG    | tests.test_online_offline:test_history_tracks_excluded:153 - Проверка исключения треков из истории: ids={300, 301, 310, 311, 600, 601, 602}
+2026-11-29 17:45:58.060 +03:00 | SUCCESS  | tests.conftest:pytest_runtest_makereport:47 - PASSED  | test_online_offline.py::test_history_tracks_excluded | 0.001s
+
+2026-11-29 17:45:58.062 +03:00 | INFO     | tests.conftest:log_test_boundaries:60 - >>> START test_online_offline.py::test_alpha_controls_channel_weight
+2026-11-29 17:45:58.062 +03:00 | INFO     | app.usecases.recommendation:initialize:56 - Loading artifacts into RecommendationService...
+2026-11-29 17:45:58.064 +03:00 | INFO     | app.usecases.recommendation:initialize:60 - RecommendationService ready:
+	users_als=2,
+	users_ranked=2,
+	popular=4,
+	similar_tracks=2
+2026-11-29 17:45:58.065 +03:00 | DEBUG    | tests.test_online_offline:test_alpha_controls_channel_weight:175 - Запрос online (alpha=0.0): запрос=user_id=2 history=[HistoryItem(track_id=500, listened_at=None)] limit=10 alpha=0.0
+2026-11-29 17:45:58.065 +03:00 | DEBUG    | tests.test_online_offline:test_alpha_controls_channel_weight:183 - Запрос offline (alpha=1.0): запрос=user_id=2 history=[HistoryItem(track_id=500, listened_at=None)] limit=10 alpha=1.0
+2026-11-29 17:45:58.066 +03:00 | DEBUG    | tests.test_online_offline:test_alpha_controls_channel_weight:187 - Online-выдача: идентификаторы=[600, 300, 301, 310, 311, 601]
+2026-11-29 17:45:58.066 +03:00 | DEBUG    | tests.test_online_offline:test_alpha_controls_channel_weight:189 - Offline-выдача: идентификаторы=[300, 310, 301, 311, 600, 601]
+2026-11-29 17:45:58.066 +03:00 | DEBUG    | tests.test_online_offline:test_alpha_controls_channel_weight:195 - Проверка порядка (alpha=0.0): позиция 0 позиция 1
+2026-11-29 17:45:58.066 +03:00 | DEBUG    | tests.test_online_offline:test_alpha_controls_channel_weight:202 - Проверка порядка (alpha=1.0): позиция 0 позиция 4
+2026-11-29 17:45:58.066 +03:00 | SUCCESS  | tests.conftest:pytest_runtest_makereport:47 - PASSED  | test_online_offline.py::test_alpha_controls_channel_weight | 0.002s
+
+2026-11-29 17:45:58.068 +03:00 | INFO     | tests.conftest:log_test_boundaries:60 - >>> START test_online_offline.py::test_limit_respected
+2026-11-29 17:45:58.069 +03:00 | INFO     | app.usecases.recommendation:initialize:56 - Loading artifacts into RecommendationService...
+2026-11-29 17:45:58.072 +03:00 | INFO     | app.usecases.recommendation:initialize:60 - RecommendationService ready:
+	users_als=2,
+	users_ranked=2,
+	popular=4,
+	similar_tracks=2
+2026-11-29 17:45:58.073 +03:00 | DEBUG    | tests.test_online_offline:test_limit_respected:225 - Получен ответ: количество=2 идентификаторы=[600, 300]
+2026-11-29 17:45:58.073 +03:00 | DEBUG    | tests.test_online_offline:test_limit_respected:228 - Проверка ограничения limit: limit=2 фактическое количество=2
+2026-11-29 17:45:58.073 +03:00 | SUCCESS  | tests.conftest:pytest_runtest_makereport:47 - PASSED  | test_online_offline.py::test_limit_respected | 0.001s
+
+2026-11-29 17:45:58.075 +03:00 | INFO     | tests.conftest:log_test_boundaries:60 - >>> START test_personal.py::test_offline_without_history
+2026-11-29 17:45:58.075 +03:00 | INFO     | app.usecases.recommendation:initialize:56 - Loading artifacts into RecommendationService...
+2026-11-29 17:45:58.078 +03:00 | INFO     | app.usecases.recommendation:initialize:60 - RecommendationService ready:
+	users_als=2,
+	users_ranked=2,
+	popular=4,
+	similar_tracks=2
+2026-11-29 17:45:58.080 +03:00 | DEBUG    | tests.test_personal:test_offline_without_history:23 - Проверка наличия офлайн-треков: ожидаемые={200, 201, 210, 211} фактические={200: RecommendedTrack(track_id=200, final_score=0.3, als_score=1.0, i2i_score=0.0, popularity_score=0.0, sources=['als']), 210: RecommendedTrack(track_id=210, final_score=0.3, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=['offline_ranked']), 201: RecommendedTrack(track_id=201, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[]), 211: RecommendedTrack(track_id=211, final_score=0.0, als_score=0.0, i2i_score=0.0, popularity_score=0.0, sources=[])}
+2026-11-29 17:45:58.080 +03:00 | DEBUG    | tests.test_personal:test_offline_without_history:31 - Проверка трека 200 (als-максимум): als_score=1.0 источники=['als']
+2026-11-29 17:45:58.080 +03:00 | DEBUG    | tests.test_personal:test_offline_without_history:41 - Проверка трека 201 (als-минимум): als_score=0.0 источники=[]
+2026-11-29 17:45:58.080 +03:00 | DEBUG    | tests.test_personal:test_offline_without_history:51 - Проверка трека 210 (offline_ranked-максимум): i2i_score=0.0 источники=['offline_ranked']
+2026-11-29 17:45:58.080 +03:00 | DEBUG    | tests.test_personal:test_offline_without_history:61 - Проверка трека 211 (offline_ranked-минимум): источники=[]
+2026-11-29 17:45:58.080 +03:00 | DEBUG    | tests.test_personal:test_offline_without_history:68 - Проверка неотрицательности скоров: final_score=[0.3, 0.3, 0.0, 0.0] als_score=[1.0, 0.0, 0.0, 0.0] i2i_score=[0.0, 0.0, 0.0, 0.0] popularity_score=[0.0, 0.0, 0.0, 0.0]
+2026-11-29 17:45:58.081 +03:00 | DEBUG    | tests.test_personal:test_offline_without_history:81 - Проверка отсутствия i2i-канала: i2i_scores=[0.0, 0.0, 0.0, 0.0]
+2026-11-29 17:45:58.081 +03:00 | SUCCESS  | tests.conftest:pytest_runtest_makereport:47 - PASSED  | test_personal.py::test_offline_without_history | 0.002s
+
+2026-11-29 17:45:58.083 +03:00 | INFO     | tests.conftest:log_test_boundaries:60 - >>> START test_personal.py::test_no_negative_scores_for_partial_channel_coverage
+2026-11-29 17:45:58.085 +03:00 | INFO     | app.usecases.recommendation:initialize:56 - Loading artifacts into RecommendationService...
+2026-11-29 17:45:58.087 +03:00 | INFO     | app.usecases.recommendation:initialize:60 - RecommendationService ready:
+	users_als=2,
+	users_ranked=2,
+	popular=4,
+	similar_tracks=2
+2026-11-29 17:45:58.088 +03:00 | DEBUG    | tests.test_personal:test_no_negative_scores_for_partial_channel_coverage:101 - Получен ответ: количество=4
+2026-11-29 17:45:58.089 +03:00 | DEBUG    | tests.test_personal:test_no_negative_scores_for_partial_channel_coverage:103 - Проверка скоров трека: track_id=200 источники=['als'] final_score=0.3 als_score=1.0 i2i_score=0.0 popularity_score=0.0
+2026-11-29 17:45:58.089 +03:00 | DEBUG    | tests.test_personal:test_no_negative_scores_for_partial_channel_coverage:103 - Проверка скоров трека: track_id=210 источники=['offline_ranked'] final_score=0.3 als_score=0.0 i2i_score=0.0 popularity_score=0.0
+2026-11-29 17:45:58.089 +03:00 | DEBUG    | tests.test_personal:test_no_negative_scores_for_partial_channel_coverage:103 - Проверка скоров трека: track_id=201 источники=[] final_score=0.0 als_score=0.0 i2i_score=0.0 popularity_score=0.0
+2026-11-29 17:45:58.089 +03:00 | DEBUG    | tests.test_personal:test_no_negative_scores_for_partial_channel_coverage:103 - Проверка скоров трека: track_id=211 источники=[] final_score=0.0 als_score=0.0 i2i_score=0.0 popularity_score=0.0
+2026-11-29 17:45:58.089 +03:00 | SUCCESS  | tests.conftest:pytest_runtest_makereport:47 - PASSED  | test_personal.py::test_no_negative_scores_for_partial_channel_coverage | 0.001s
+
+2026-11-29 17:45:58.091 +03:00 | INFO     | tests.conftest:log_test_boundaries:60 - >>> START test_personal.py::test_offline_ranking_prefers_higher_offline_score
+2026-11-29 17:45:58.091 +03:00 | INFO     | app.usecases.recommendation:initialize:56 - Loading artifacts into RecommendationService...
+2026-11-29 17:45:58.094 +03:00 | INFO     | app.usecases.recommendation:initialize:60 - RecommendationService ready:
+	users_als=2,
+	users_ranked=2,
+	popular=4,
+	similar_tracks=2
+2026-11-29 17:45:58.095 +03:00 | DEBUG    | tests.test_personal:test_offline_ranking_prefers_higher_offline_score:130 - Получен ответ: количество=4 идентификаторы=[200, 210, 201, 211]
+2026-11-29 17:45:58.095 +03:00 | DEBUG    | tests.test_personal:test_offline_ranking_prefers_higher_offline_score:135 - Проверка порядка офлайн-ранжирования
+2026-11-29 17:45:58.096 +03:00 | SUCCESS  | tests.conftest:pytest_runtest_makereport:47 - PASSED  | test_personal.py::test_offline_ranking_prefers_higher_offline_score | 0.001s
+
+2026-11-29 17:45:58.098 +03:00 | INFO     | tests.conftest:pytest_unconfigure:34 - === pytest session finished ===
