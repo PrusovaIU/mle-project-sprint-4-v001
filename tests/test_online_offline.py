@@ -6,9 +6,18 @@ from app.schemas.recommendation import (
 )
 import pytest
 from loguru import logger
+from app.usecases.recommendation import RecommendationUsecase
 
 
-def test_personal_plus_history_merges_channels(usecase):
+def test_personal_plus_history_merges_channels(usecase: RecommendationUsecase):
+    """
+    Проверяет, что при наличии и истории, и персональных данных рекомендации
+    объединяют каналы als, i2i и offline_ranked, а скоры и источники
+    согласованы между собой.
+
+    :param usecase: Экземпляр сценария рекомендаций, предоставляющий метод
+        recommend для получения списка треков.
+    """
     # запуск метода:
     request = RecommendationRequest(
         user_id=2,
@@ -129,7 +138,14 @@ def test_personal_plus_history_merges_channels(usecase):
     assert all(r.popularity_score >= 0.0 for r in response)
 
 
-def test_history_tracks_excluded(usecase):
+def test_history_tracks_excluded(usecase: RecommendationUsecase):
+    """
+    Проверяет, что треки из истории пользователя исключаются из итоговой
+    выдачи рекомендаций.
+
+    :param usecase: Экземпляр сценария рекомендаций, предоставляющий метод
+        recommend для получения списка треков.
+    """
     history = [HistoryItem(track_id=500), HistoryItem(track_id=501)]
     request = RecommendationRequest(user_id=2, history=history, limit=10)
     response = usecase.recommend(request)
@@ -140,7 +156,14 @@ def test_history_tracks_excluded(usecase):
     assert 500 not in ids and 501 not in ids
 
 
-def test_alpha_controls_channel_weight(usecase):
+def test_alpha_controls_channel_weight(usecase: RecommendationUsecase):
+    """
+    Проверяет, что параметр alpha управляет весом каналов: при alpha=0.0
+    приоритет отдаётся онлайн-каналу (i2i), а при alpha=1.0 — офлайн-каналу.
+
+    :param usecase: Экземпляр сценария рекомендаций, предоставляющий метод
+        recommend для получения списка треков.
+    """
     history = [HistoryItem(track_id=500)]
 
     request_online = RecommendationRequest(
@@ -184,7 +207,14 @@ def test_alpha_controls_channel_weight(usecase):
     assert offline_ids.index(online_pos) < offline_ids.index(offline_pos)
 
 
-def test_limit_respected(usecase):
+def test_limit_respected(usecase: RecommendationUsecase):
+    """
+    Проверяет, что количество возвращаемых рекомендаций не превышает
+    заданное в запросе значение limit.
+
+    :param usecase: Экземпляр сценария рекомендаций, предоставляющий метод
+        recommend для получения списка треков.
+    """
     request = RecommendationRequest(
         user_id=2,
         history=[HistoryItem(track_id=500)],

@@ -7,6 +7,14 @@ from loguru import logger
 
 
 def test_offline_without_history(usecase: RecommendationUsecase):
+    """
+    Проверяет, что для пользователя без истории возвращаются
+    офлайн-рекомендации (als и offline_ranked) с корректными скорами и
+    источниками, без i2i-канала и без отрицательных значений.
+
+    :param usecase: Экземпляр сценария рекомендаций, предоставляющий метод
+        recommend для получения списка треков.
+    """
     request = RecommendationRequest(user_id=1, history=[], limit=10)
     response = usecase.recommend(request)
     by_id = {r.track_id: r for r in response}
@@ -80,6 +88,13 @@ def test_offline_without_history(usecase: RecommendationUsecase):
 def test_no_negative_scores_for_partial_channel_coverage(
         usecase: RecommendationUsecase
 ):
+    """
+    Проверяет, что при неполном покрытии каналов все скоры рекомендаций лежат
+    в допустимых неотрицательных границах, включая итоговую оценку.
+
+    :param usecase: Экземпляр сценария рекомендаций, предоставляющий метод
+        recommend для получения списка треков.
+    """
     response = usecase.recommend(
         RecommendationRequest(user_id=1, history=[], limit=100)
     )
@@ -100,6 +115,13 @@ def test_no_negative_scores_for_partial_channel_coverage(
 def test_offline_ranking_prefers_higher_offline_score(
         usecase: RecommendationUsecase
 ):
+    """
+    Проверяет, что при alpha=1.0 офлайн-ранжирование ставит треки с более
+    высоким офлайн-скором выше в выдаче.
+
+    :param usecase: Экземпляр сценария рекомендаций, предоставляющий метод
+        recommend для получения списка треков.
+    """
     request = RecommendationRequest(
         user_id=1, history=[], limit=10, alpha=1.0
     )

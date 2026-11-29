@@ -10,6 +10,13 @@ from loguru import logger
 
 
 def test_returns_popular_only(usecase: RecommendationUsecase):
+    """
+    Проверяет, что для пользователя без истории рекомендаций возвращаются
+    только популярные треки, отсортированные по убыванию итоговой оценки.
+
+    :param usecase: Экземпляр сценария рекомендаций, предоставляющий метод
+        recommend для получения списка треков.
+    """
     request = RecommendationRequest(user_id=999, history=[], limit=10)
 
     response = usecase.recommend(request)
@@ -44,6 +51,14 @@ def test_returns_popular_only(usecase: RecommendationUsecase):
 def test_with_history_uses_i2i_but_no_offline(
         usecase: RecommendationUsecase
 ):
+    """
+    Проверяет, что при наличии истории рекомендаций используются
+    i2i-рекомендации с корректными оценками и источниками, при этом
+    офлайн-каналы отсутствуют.
+
+    :param usecase: Экземпляр сценария рекомендаций, предоставляющий метод
+        recommend для получения списка треков.
+    """
     request = RecommendationRequest(
         user_id=999,
         history=[HistoryItem(track_id=500)],
