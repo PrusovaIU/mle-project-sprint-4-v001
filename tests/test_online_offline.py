@@ -5,9 +5,11 @@ from app.schemas.recommendation import (
     RecommendationRequest,
 )
 import pytest
+from loguru import logger
 
 
 def test_personal_plus_history_merges_channels(usecase):
+    # запуск метода:
     request = RecommendationRequest(
         user_id=2,
         history=[HistoryItem(track_id=500), HistoryItem(track_id=501)],
@@ -15,34 +17,111 @@ def test_personal_plus_history_merges_channels(usecase):
     )
     response = usecase.recommend(request)
     by_id = {r.track_id: r for r in response}
+    logger.debug(
+        f"Получен ответ: количество={len(response)} идентификаторы={by_id}")
 
-    assert {300, 301, 310, 311} <= set(by_id)
-    assert {600, 601, 602} <= set(by_id)
+    # проверка личных треков:
+    ex_personal_tracks = {300, 301, 310, 311}
+    logger.debug(
+        f"Проверка наличия личных треков: ожидаемые={ex_personal_tracks} "
+        f"фактические={by_id}"
+    )
+    assert ex_personal_tracks <= set(by_id)
 
-    assert by_id[300].als_score == pytest.approx(1.0)
-    assert "als" in by_id[300].sources
-    assert by_id[301].als_score == 0.0
-    assert "als" not in by_id[301].sources
+    # проверка i2i треков
+    ex_i2i_tracks = {600, 601, 602}
+    logger.debug(
+        f"Проверка наличия i2i-треков: ожидаемые={ex_i2i_tracks} "
+        f"фактические={by_id}"
+    )
+    assert ex_i2i_tracks <= set(by_id)
 
+    # проверка als-максимум:
+    als_max = 300
+    logger.debug(
+        f"Проверка трека {als_max} (als-максимум): "
+        f"als_score={by_id[als_max].als_score} "
+        f"источники={by_id[als_max].sources}"
+    )
+    assert by_id[als_max].als_score == pytest.approx(1.0)
+    assert "als" in by_id[als_max].sources
+
+    # проверка als-минимум:
+    als_min = 301
+    logger.debug(
+        f"Проверка трека {als_min} (als-минимум): "
+        f"als_score={by_id[als_min].als_score} "
+        f"источники={by_id[als_min].sources}"
+    )
+    assert by_id[als_min].als_score == 0.0
+    assert "als" not in by_id[als_min].sources
+
+    # проверка offline_ranked
+    offline_ranked = 310
+    logger.debug(
+        f"Проверка трека {offline_ranked} (offline_ranked есть): "
+        f"источники={by_id[offline_ranked].sources}"
+    )
     assert "offline_ranked" in by_id[310].sources
-    assert "offline_ranked" not in by_id[311].sources
 
-    assert by_id[600].i2i_score == pytest.approx(1.0)
-    assert "i2i" in by_id[600].sources
+    # проверка not_offline_ranked
+    not_offline_ranked = 311
+    logger.debug(
+        f"Проверка трека {not_offline_ranked} (offline_ranked нет): "
+        f"источники={by_id[not_offline_ranked].sources}"
+    )
+    assert "offline_ranked" not in by_id[not_offline_ranked].sources
 
-    assert 0.0 < by_id[601].i2i_score < 1.0
-    assert "i2i" in by_id[601].sources
+    # проверка i2i-максимум
+    i2i_max = 600
+    logger.debug(
+        f"Проверка трека {i2i_max} (i2i-максимум): "
+        f"i2i_score={by_id[i2i_max].i2i_score} "
+        f"источники={by_id[i2i_max].sources}"
+    )
+    assert by_id[i2i_max].i2i_score == pytest.approx(1.0)
+    assert "i2i" in by_id[i2i_max].sources
 
-    assert by_id[602].i2i_score == 0.0
-    assert "i2i" not in by_id[602].sources
+    # проверка i2i-middle
+    i2i_middle = 601
+    logger.debug(
+        f"Проверка трека {i2i_middle} (i2i-middle): "
+        f"i2i_score={by_id[i2i_middle].i2i_score} "
+        f"источники={by_id[i2i_middle].sources}"
+    )
+    assert 0.0 < by_id[i2i_middle].i2i_score < 1.0
+    assert "i2i" in by_id[i2i_middle].sources
+
+    # проверка i2i-минимум
+    i2i_min = 602
+    logger.debug(
+        f"Проверка трека {i2i_min} (i2i-минимум): "
+        f"i2i_score={by_id[i2i_min].i2i_score} "
+        f"источники={by_id[i2i_min].sources}"
+    )
+    assert by_id[i2i_min].i2i_score == 0.0
+    assert "i2i" not in by_id[i2i_min].sources
 
     # инвариант контракта для каналов, у которых есть поле в схеме
     for r in response:
+        logger.debug(
+            f"Проверка инварианта каналов: "
+            f"track_id={r.track_id} источники={r.sources} "
+            f"als_score={r.als_score} i2i_score={r.i2i_score} "
+            f"popularity_score={r.popularity_score}"
+        )
         assert ("als" in r.sources) is (r.als_score > 0), r
         assert ("i2i" in r.sources) is (r.i2i_score > 0), r
         assert ("popular" in r.sources) is (r.popularity_score > 0), r
 
     # скоры неотрицательны (регрессия на final_score=-0.225)
+    logger.debug(
+        f"Проверка неотрицательности скоров: "
+        f"final_score={[r.final_score for r in response]} "
+        f"als_score={[r.als_score for r in response]} "
+        f"i2i_score={[r.i2i_score for r in response]} "
+        f"popularity_score={[r.popularity_score for r in response]}"
+    )
     assert all(r.final_score >= 0.0 for r in response)
     assert all(r.als_score >= 0.0 for r in response)
     assert all(r.i2i_score >= 0.0 for r in response)

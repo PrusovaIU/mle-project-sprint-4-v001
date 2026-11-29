@@ -1,10 +1,64 @@
 from __future__ import annotations
 
+import functools
+
 import pytest
 import polars as pl
 
 from app.schemas.config.s3 import RecommendationsFilesSettings
 from app.usecases.recommendation import RecommendationUsecase
+from loguru import logger
+import sys
+
+
+def pytest_configure(config):
+    """Настройка loguru"""
+    logger.remove()
+
+    logger.add(
+        "test_service.log",
+        mode="w",
+        level="DEBUG",
+        encoding="utf-8"
+    )
+
+    logger.add(
+        sys.stderr,
+        level="DEBUG",
+    )
+
+    logger.info("=== pytest session started ===")
+
+
+def pytest_unconfigure(config):
+    logger.info("=== pytest session finished ===")
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """Логирование результата каждого теста"""
+    outcome = yield
+    report = outcome.get_result()
+
+    if report.when != "call":
+        return
+
+    if report.passed:
+        logger.success(f"PASSED  | {item.nodeid} | {report.duration:.3f}s\n")
+    elif report.failed:
+        logger.error(
+            f"FAILED  | {item.nodeid} | {report.duration:.3f}s"
+            f"\n{report.longreprtext}\n",
+        )
+    elif report.skipped:
+        logger.warning(f"SKIPPED | {item.nodeid} | {report.longreprtext}\n")
+
+
+@pytest.fixture(autouse=True)
+def log_test_boundaries(request):
+    """Логирование старта каждого теста"""
+    logger.info(">>> START {}", request.node.nodeid)
+    yield
 
 
 class FakeDataLoader:
